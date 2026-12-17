@@ -1,0 +1,14 @@
+[
+{"id":1,"name":"Floral Cotton Kurti","cat":"Kurtis","price":499,"color":"#E8A0B8"},
+{"id":2,"name":"Anarkali Printed Kurti","cat":"Kurtis","price":799,"color":"#B0206B"},
+{"id":3,"name":"Straight Fit Kurti","cat":"Kurtis","price":399,"color":"#F2C94C"},
+{"id":4,"name":"Summer Midi Dress","cat":"Dresses","price":699,"color":"#7FB7A4"},
+{"id":5,"name":"Wrap Party Dress","cat":"Dresses","price":999,"color":"#2A1432"},
+{"id":6,"name":"Casual A-Line Dress","cat":"Dresses","price":599,"color":"#F28B66"},
+{"id":7,"name":"Crop Top","cat":"Tops","price":299,"color":"#C9B6E4"},
+{"id":8,"name":"Ruffle Sleeve Top","cat":"Tops","price":399,"color":"#F7B6C2"},
+{"id":9,"name":"Floral Co-ord Set","cat":"Co-ords","price":899,"color":"#8FB996"},
+{"id":10,"name":"Linen Co-ord Set","cat":"Co-ords","price":999,"color":"#D9C3A5"},
+{"id":11,"name":"Palazzo Pants","cat":"Bottoms","price":499,"color":"#5C4B8A"},
+{"id":12,"name":"Chiffon Dupatta","cat":"Accessories","price":299,"color":"#E58AA7"}
+]

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riva Bloom | Women's Fashion, Delivered Across India</title>
+<meta name="description" content="Kurtis, dresses, tops and co-ord sets from Riva Bloom. Pay online with UPI or card. Delivery across India.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF5F8;--ink:#2A1432;--pink:#B0206B;--line:#EBD3DD}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.logo{font:italic 600 26px Fraunces,serif;color:var(--pink)}
+header input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:22px;font:inherit;background:#fff}
+button{font:600 15px 'DM Sans',sans-serif;background:var(--ink);color:#fff;border:0;border-radius:22px;padding:10px 16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.hero{padding:28px 16px 8px}.hero h1{font:italic 600 32px/1.15 Fraunces,serif;max-width:14em}.hero p{margin-top:8px;color:#6b4d63}
+#cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px}
+#cats button{background:#fff;color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+#cats button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:0 16px 24px}
+@media(min-width:700px){#grid{grid-template-columns:repeat(4,1fr)}}
+.sw{aspect-ratio:3/4;border-radius:14px 14px 0 0;display:grid;place-items:center;font:italic 600 64px Fraunces,serif;color:#ffffffcc;overflow:hidden}
+.sw img{width:100%;height:100%;object-fit:cover}
+.card{background:#fff;border-radius:14px;border:1px solid var(--line)}.card .b{padding:10px}
+.card h3{font-size:15px}.pr{color:var(--pink);font-weight:600;margin:2px 0 8px}
+.card select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit}
+.card button{width:100%}
+#sheet{position:fixed;inset:0;background:#2a143299;display:none;align-items:flex-end;z-index:9}
+#sheet.open{display:flex}
+.pan{background:#fff;width:100%;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 24px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.q button{padding:2px 10px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.pan input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin-top:8px;font:inherit}
+.pan .go{width:100%;margin-top:14px;background:var(--pink);padding:14px}
+.note{font-size:13px;color:#6b4d63;margin-top:8px}
+footer{padding:20px 16px 40px;font-size:14px;border-top:1px solid var(--line)}
+footer details{margin-top:8px}footer summary{font-weight:600}
+</style></head><body>
+<header><span class="logo">Riva Bloom</span><input id="q" type="search" placeholder="Search kurtis, dresses, tops" aria-label="Search"><button id="cb">Cart (<span id="n">0</span>)</button></header>
+<section class="hero"><h1>Clothes for every day you want to feel good.</h1><p>Online payment only. Delivery across India.</p></section>
+<nav id="cats"></nav><main id="grid"></main>
+<div id="sheet"><div class="pan" id="pan"></div></div>
+<footer id="info"><b>Riva Bloom</b>, delivering within India only.
+<details><summary>Shipping policy</summary><p>Orders ship within 3 to 5 working days. Delivery takes 4 to 8 working days across India. Edit this text before going live.</p></details>
+<details><summary>Returns and refunds</summary><p>Write your return window and refund timeline here. Razorpay asks for this page.</p></details>
+<details><summary>Privacy policy</summary><p>We use your name, phone, email and address only to deliver your order. Payments are handled by Razorpay. We never see your card or UPI details.</p></details>
+<details><summary>Terms and contact</summary><p>Add your terms here. Contact: your email and phone number.</p></details></footer>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+let P=[],cat='All',cart=[],U={};
+try{cart=JSON.parse(localStorage.rb_cart||'[]');U=JSON.parse(localStorage.rb_user||'{}')}catch(e){}
+const $=i=>document.getElementById(i),save=()=>{try{localStorage.rb_cart=JSON.stringify(cart)}catch(e){}$('n').textContent=cart.reduce((a,c)=>a+c.qty,0)};
+const prod=id=>P.find(p=>p.id===id),total=()=>cart.reduce((a,c)=>a+prod(c.id).price*c.qty,0);
+fetch('products.json').then(r=>r.json()).then(d=>{P=d;cart=cart.filter(c=>prod(c.id));save();cats();list()});
+function cats(){$('cats').innerHTML=['All',...new Set(P.map(p=>p.cat))].map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';cats();list()">${c}</button>`).join('')}
+function list(){const s=$('q').value.toLowerCase();$('grid').innerHTML=P.filter(p=>(cat=='All'||p.cat==cat)&&p.name.toLowerCase().includes(s)).map(p=>`<div class="card"><div class="sw" style="background:${p.color}">${p.img?`<img src="${p.img}" alt="${p.name}">`:p.name[0]}</div><div class="b"><h3>${p.name}</h3><div class="pr">₹${p.price}</div><select id="s${p.id}" aria-label="Size"><option>S</option><option>M</option><option>L</option><option>XL</option></select><button onclick="add(${p.id})">Add to cart</button></div></div>`).join('')||'<p>No matching items. Try another search.</p>'}
+$('q').oninput=list;
+function add(id){const size=$('s'+id).value,x=cart.find(c=>c.id==id&&c.size==size);x?x.qty++:cart.push({id,size,qty:1});save();show()}
+function chg(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);save();show()}
+function show(){$('sheet').classList.add('open');$('pan').innerHTML=cart.length?`<h2>Your cart</h2>${cart.map((c,i)=>`<div class="row"><span>${prod(c.id).name} (${c.size})<br>₹${prod(c.id).price*c.qty}</span><span class="q"><button onclick="chg(${i},-1)">-</button> ${c.qty} <button onclick="chg(${i},1)">+</button></span></div>`).join('')}<p style="margin-top:12px"><b>Total: ₹${total()}</b></p><button class="go" onclick="form()">Enter delivery address</button><button class="go" style="background:#fff;color:var(--ink);border:1px solid var(--line)" onclick="hide()">Keep shopping</button>`:`<h2>Your cart is empty</h2><p>Add something you like.</p><button class="go" onclick="hide()">Browse clothes</button>`}
+function hide(){$('sheet').classList.remove('open')}$('cb').onclick=show;$('sheet').onclick=e=>{if(e.target.id=='sheet')hide()};
+const F=[['name','Full name'],['phone','Mobile number (10 digits)'],['email','Email'],['address','House no, street, area'],['city','City'],['state','State'],['pincode','Pincode (6 digits)']];
+function form(){$('pan').innerHTML=`<h2>Delivery details</h2><p class="note">No login needed. We remember these on this phone for next time.</p>${F.map(([k,l])=>`<input id="f_${k}" placeholder="${l}" value="${U[k]||''}" autocomplete="on">`).join('')}<p class="note">Pay online with UPI, card or netbanking. Cash on delivery is not available.</p><button class="go" id="pay" onclick="pay()">Pay ₹${total()}</button><button class="go" style="background:#fff;color:var(--ink);border:1px solid var(--line)" onclick="show()">Back to cart</button>`}
+async function pay(){const c={};F.forEach(([k])=>c[k]=$('f_'+k).value.trim());
+if(F.some(([k])=>!c[k]))return alert('Please fill every field.');
+if(!/^[6-9]\d{9}$/.test(c.phone))return alert('Enter a valid 10 digit mobile number.');
+if(!/^\d{6}$/.test(c.pincode))return alert('Enter a valid 6 digit pincode.');
+try{localStorage.rb_user=JSON.stringify(c)}catch(e){}
+$('pay').disabled=true;
+try{const r=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cart,customer:c})});const o=await r.json();
+if(!o.id)throw 0;
+new Razorpay({key:o.key,amount:o.amount,currency:'INR',order_id:o.id,name:'Riva Bloom',prefill:{name:c.name,email:c.email,contact:c.phone},theme:{color:'#B0206B'},
+handler:async x=>{const v=await fetch('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)});
+if(v.ok){cart=[];save();$('pan').innerHTML='<h2>Order placed</h2><p>Payment received. We will message you on '+c.phone+' when it ships.</p><button class="go" onclick="hide()">Continue shopping</button>'}else alert('Payment could not be verified. Contact us with your payment ID: '+x.razorpay_payment_id)},
+modal:{ondismiss:()=>$('pay').disabled=false}}).open()}catch(e){alert('Could not start payment. Check your internet and try again.');$('pay').disabled=false}}
+save();
+</script></body></html>
